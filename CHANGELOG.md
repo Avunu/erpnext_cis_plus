@@ -1,5 +1,13 @@
 # Changelog
 
+## [16.1.1](https://github.com/Avunu/erpnext_cis_plus/compare/v16.1.0...v16.1.1) (2026-12-26)
+
+
+### Bug Fixes
+
+* **deps:** bump https://github.com/agritheory/test_utils ([4d890f1](https://github.com/Avunu/erpnext_cis_plus/commit/4d890f1cb410f9aa538b1b6b1da7384447468ba3))
+* **deps:** bump https://github.com/agritheory/test_utils from v1.31.1 to 1.31.2 in the test-utils group ([#119](https://github.com/Avunu/erpnext_cis_plus/issues/119)) ([4d890f1](https://github.com/Avunu/erpnext_cis_plus/commit/4d890f1cb410f9aa538b1b6b1da7384447468ba3))
+
 ## [16.1.0](https://github.com/Avunu/erpnext_cis_plus/compare/v16.0.0...v16.1.0) (2026-11-17)
 
 
