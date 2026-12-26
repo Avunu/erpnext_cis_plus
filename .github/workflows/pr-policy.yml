@@ -15,7 +15,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: Avunu/frappe-nix/.github/workflows/app-pr-policy.yml@46cd132bd75e4dd67c6c2cbf6cdfaa235c5b3bd7 # v2.9.1
+    uses: Avunu/frappe-nix/.github/workflows/app-pr-policy.yml@d355e5b06eac6589787d2b9d571e602dbc440edb # v3.4.0
     with:
       app: erpnext_cis_plus
       integration-branch: develop
