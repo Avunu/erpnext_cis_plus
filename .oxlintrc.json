@@ -31,6 +31,7 @@
 		"erpnext_cis_plus/public/dist/**",
 		".frappe-nix/**",
 		".dev-dist/**",
+		".venv/**",
 		"nix/**",
 		"docs-site/**",
 		"types/doctypes.d.ts"

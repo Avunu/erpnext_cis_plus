@@ -10,7 +10,7 @@ This page is for people changing the app. [How it works](architecture.md) explai
 
 ## Set up
 
-The repository is a frappe-nix app. `nix develop --no-pure-eval` (or `direnv allow`, which uses the same flake) gives you Python, Node 24, yarn, the git hooks and a dev bench with Frappe and ERPNext v16 in `.frappe-nix/bench`:
+The repository is a frappe-nix app. `nix develop --no-pure-eval` (or `direnv allow`, which uses the same flake) gives you Python, Node 24, pnpm, the git hooks and a dev bench with Frappe and ERPNext v16 in `.frappe-nix/bench`:
 
 ```bash
 nix develop --no-pure-eval
@@ -25,8 +25,8 @@ prek install
 | --------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `frappe-test --reuse-site`  | Runs the Python tests on the dev site, with coverage. Nominatim is mocked, so the tests never reach it                              |
 | `prek run --all-files`      | Runs every pre-commit hook the way CI's lint job does: ruff, ssort, oxfmt, oxlint, zizmor, actionlint and the Frappe project checks |
-| `yarn typecheck`            | Type-checks the desk scripts (JavaScript with JSDoc types) and the screenshot spec                                                  |
-| `yarn lint` / `yarn format` | Runs oxlint and oxfmt. oxfmt also formats the Markdown in `docs/`                                                                   |
+| `pnpm typecheck`            | Type-checks the desk scripts (JavaScript with JSDoc types) and the screenshot spec                                                  |
+| `pnpm lint` / `pnpm format` | Runs oxlint and oxfmt. oxfmt also formats the Markdown in `docs/`                                                                   |
 | `frappe-demo`               | Sets up the demo Customers from `erpnext_cis_plus/demo.py` on the dev site                                                          |
 | `frappe-shots`              | Rebuilds the demo site and retakes the screenshots in `docs/screenshots/`, as `marketplace/screenshots.ts` lists them               |
 | `frappe-init --check`       | Checks that the files frappe-nix manages are unchanged; it prints `frappe-nix: clean`                                               |
@@ -75,14 +75,14 @@ bench --site <TEST_SITE> set-config allow_tests true
 bench --site <TEST_SITE> run-tests --app erpnext_cis_plus
 ```
 
-In the dev shell, `frappe-test --reuse-site` runs the same tests with coverage of the app alone; the floor is `fail_under` in `pyproject.toml` (80%). There are no JavaScript unit tests: `yarn typecheck`, `yarn lint` and `oxfmt --check` are the front-end gates.
+In the dev shell, `frappe-test --reuse-site` runs the same tests with coverage of the app alone; the floor is `fail_under` in `pyproject.toml` (80%). There are no JavaScript unit tests: `pnpm typecheck`, `pnpm lint` and `oxfmt --check` are the front-end gates.
 
 ## Continuous integration
 
 `.github/workflows/ci.yml` is managed by frappe-nix and runs on every pull request, every push to `develop` and once a day. Each gate is a check named `ci / <gate>`:
 
 - `ci / lint`: the pre-commit hooks, run with prek.
-- `ci / typecheck`: the type checks, `yarn typecheck` among them.
+- `ci / typecheck`: the type checks, `pnpm typecheck` among them.
 - `ci / test`: the Python tests with coverage.
 - `ci / marketplace`: the registry checks on `marketplace/listing.toml`, `hooks.py` and the logo.
 

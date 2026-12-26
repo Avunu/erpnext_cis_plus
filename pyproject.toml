@@ -27,6 +27,9 @@ profile = "github:Avunu/frappe-standards-profile/main"
 frappe-major = 16
 siblings = ["erpnext"]
 
+[tool.frappe-nix.metadata]
+package-manager = "" # app-owned: pnpm is pinned in devEngines.packageManager
+
 [tool.ruff]
 line-length = 110
 target-version = "py314"
