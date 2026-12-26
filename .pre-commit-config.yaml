@@ -58,13 +58,13 @@ repos:
       - id: oxfmt
         name: oxfmt
         language: system
-        entry: yarn -s oxfmt
+        entry: pnpm -s exec oxfmt
         pass_filenames: false
         always_run: true
       - id: oxlint
         name: oxlint
         language: system
-        entry: yarn -s oxlint
+        entry: pnpm -s exec oxlint
         pass_filenames: false
         types_or: [javascript, jsx, ts, tsx, vue]
       - id: zizmor
@@ -140,8 +140,8 @@ repos:
         args: [--app, erpnext_cis_plus]
         # Never stamp a managed file (its header is line 1, or it is the profile's), or a generated one (its
         # freshness diff would fail), nor a script: a stamp above `#!/usr/bin/env node` breaks it (scripts/ and
-        # ci/ hold the node tools).
-        exclude: ^(docs/|docs-site/|scripts/|ci/|marketplace/shots\.d\.ts$|types/doctypes\.d\.ts$|tsconfig[^/]*\.json$)
+        # ci/ hold the node tools), nor a skill, whose front matter must come first (.claude/).
+        exclude: ^(\.claude/|docs/|docs-site/|scripts/|ci/|marketplace/shots\.d\.ts$|types/doctypes\.d\.ts$|tsconfig[^/]*\.json$)
         exclude_types: [executable]
       # Bench-aware: silent no-ops outside a bench. CI runs them in a mini-bench (`frappe-nix minibench`).
       - id: validate_customizations
