@@ -5,7 +5,7 @@
 name: ci
 on:
   push:
-    branches: [develop]
+    branches: [version-16-hotfix]
   pull_request:
   schedule:
     # The integration branch, daily: a GITHUB_TOKEN auto-merge raises no push.
@@ -24,7 +24,7 @@ jobs:
     uses: Avunu/frappe-nix/.github/workflows/app-lint.yml@d355e5b06eac6589787d2b9d571e602dbc440edb # v3.4.0
     with:
       app: erpnext_cis_plus
-      integration-branch: develop
+      integration-branch: version-16-hotfix
       runs-on: '["self-hosted","nixos"]'
     secrets:
       FETCH_TOKEN: ${{ secrets.FRAPPE_NIX_FETCH_TOKEN }}
@@ -36,7 +36,7 @@ jobs:
     uses: Avunu/frappe-nix/.github/workflows/app-typecheck.yml@d355e5b06eac6589787d2b9d571e602dbc440edb # v3.4.0
     with:
       app: erpnext_cis_plus
-      integration-branch: develop
+      integration-branch: version-16-hotfix
       runs-on: '["self-hosted","nixos"]'
     secrets:
       FETCH_TOKEN: ${{ secrets.FRAPPE_NIX_FETCH_TOKEN }}
@@ -49,7 +49,7 @@ jobs:
     uses: Avunu/frappe-nix/.github/workflows/app-test.yml@d355e5b06eac6589787d2b9d571e602dbc440edb # v3.4.0
     with:
       app: erpnext_cis_plus
-      integration-branch: develop
+      integration-branch: version-16-hotfix
       runs-on: '["self-hosted","nixos"]'
       nix-cache: ${{ vars.FRAPPE_NIX_CACHE || '' }}
       nix-cache-key: ${{ vars.FRAPPE_NIX_CACHE_KEY || '' }}
@@ -67,7 +67,7 @@ jobs:
     uses: Avunu/frappe-nix/.github/workflows/app-marketplace.yml@d355e5b06eac6589787d2b9d571e602dbc440edb # v3.4.0
     with:
       app: erpnext_cis_plus
-      integration-branch: develop
+      integration-branch: version-16-hotfix
       runs-on: '["self-hosted","nixos"]'
     secrets:
       FETCH_TOKEN: ${{ secrets.FRAPPE_NIX_FETCH_TOKEN }}

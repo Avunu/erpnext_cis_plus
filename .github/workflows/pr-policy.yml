@@ -18,7 +18,7 @@ jobs:
     uses: Avunu/frappe-nix/.github/workflows/app-pr-policy.yml@d355e5b06eac6589787d2b9d571e602dbc440edb # v3.4.0
     with:
       app: erpnext_cis_plus
-      integration-branch: develop
+      integration-branch: version-16-hotfix
       runs-on: '["self-hosted","nixos"]'
     secrets:
       FETCH_TOKEN: ${{ secrets.FRAPPE_NIX_FETCH_TOKEN }}
