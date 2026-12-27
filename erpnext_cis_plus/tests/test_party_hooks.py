@@ -401,8 +401,13 @@ class TestPartyForm(IntegrationTestCase):
 			meta = frappe.get_meta(party_type)
 			for fieldname in remove_inline_party_fields.removed_fields(party_type):
 				self.assertIsNone(meta.get_field(fieldname), fieldname)
-			# ERPNext v16 hides the section; the app no longer shows it
-			self.assertTrue(meta.get_field(section).hidden, party_type)
+			# ERPNext decides whether the section shows (16 hides it, 17 does not), not the app
+			self.assertFalse(
+				frappe.db.exists(
+					"Property Setter", {"doc_type": party_type, "field_name": section, "property": "hidden"}
+				),
+				party_type,
+			)
 			# the map stays, fetched from the primary address
 			self.assertEqual(
 				meta.get_field("location").fetch_from, f"{party_type.lower()}_primary_address.location"
