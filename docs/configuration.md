@@ -42,10 +42,10 @@ All of them belong to the module **ERPNext CIS Plus** and are synced on install 
 | Address  | **Location** (`geolocation`) | Section Break | After **Links**.                                                                                      |
 | Address  | **Map** (`location`)         | Geolocation   | Set from the coordinates on save. A point drawn by hand is kept while the Address has no coordinates. |
 | Address  | **Latitude**, **Longitude**  | Float         | Hidden. Set by geocoding.                                                                             |
-| Customer | **Location** (`geolocation`) | Section Break | On the **Address & Contact** tab, after ERPNext's hidden **Primary Address and Contact** section.     |
+| Customer | **Location** (`geolocation`) | Section Break | On the **Address & Contact** tab, after ERPNext's **Primary Address and Contact** section.            |
 | Customer | **Map** (`location`)         | Geolocation   | Read-only. Fetched from **Customer Primary Address**.                                                 |
 | Customer | **Latitude**, **Longitude**  | Float         | Hidden and read-only. Fetched from **Customer Primary Address**.                                      |
-| Supplier | **Location** (`geolocation`) | Section Break | On the **Address & Contact** tab, after ERPNext's hidden **Primary Address and Contact** section.     |
+| Supplier | **Location** (`geolocation`) | Section Break | On the **Address & Contact** tab, after ERPNext's **Primary Address and Contact** section.            |
 | Supplier | **Map** (`location`)         | Geolocation   | Read-only. Fetched from **Primary Address**.                                                          |
 | Supplier | **Latitude**, **Longitude**  | Float         | Hidden and read-only. Fetched from **Primary Address**.                                               |
 

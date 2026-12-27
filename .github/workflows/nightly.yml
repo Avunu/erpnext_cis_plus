@@ -40,3 +40,18 @@ jobs:
       APP_ID: ${{ vars.AVUNU_CI_APP_ID || secrets.AVUNU_CI_APP_ID }}
       APP_PRIVATE_KEY: ${{ secrets.AVUNU_CI_PRIVATE_KEY }}
       REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
+  # GitHub runs a schedule on the default branch only: start it on the others.
+  maintenance-branches:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write # gh workflow run
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCHES: version-16-hotfix
+        run: |
+          for branch in $BRANCHES; do
+            gh workflow run nightly.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
+          done
