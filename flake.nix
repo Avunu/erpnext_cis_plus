@@ -7,15 +7,15 @@
     frappe-nix.url = "github:Avunu/frappe-nix/release";
     nixpkgs.follows = "frappe-nix/nixpkgs";
     frappe = {
-      url = "github:frappe/frappe/version-16";
+      url = "github:frappe/frappe/develop";
       flake = false;
     };
     standards-profile = {
-      url = "github:Avunu/frappe-standards-profile/main";
+      url = "github:Avunu/frappe-standards-profile/release";
       flake = false;
     };
     erpnext = {
-      url = "github:frappe/erpnext/version-16";
+      url = "github:frappe/erpnext/develop";
       flake = false;
     };
     # frappe-nix:local-begin inputs
@@ -54,7 +54,7 @@
               defaultSite = "erpnext-cis-plus.localhost";
               app = {
                 enable = true;
-                frappeVersion = "version-16";
+                frappeVersion = "develop";
                 inherit (inputs) frappe;
                 siblings = [
                   {

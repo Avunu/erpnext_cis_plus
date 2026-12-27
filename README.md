@@ -12,9 +12,8 @@ For license information, please see license.txt-->
 Address geocoding and location maps for customers and suppliers
 
 [![CI](https://github.com/Avunu/erpnext_cis_plus/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/Avunu/erpnext_cis_plus/actions/workflows/ci.yml)
-[![Latest release](https://img.shields.io/github/v/release/Avunu/erpnext_cis_plus)](https://github.com/Avunu/erpnext_cis_plus/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](license.txt)
-[![Frappe v16](https://img.shields.io/badge/Frappe-v16-blue)](https://github.com/frappe/frappe/tree/version-16)
+[![Frappe v17](https://img.shields.io/badge/Frappe-v17-blue)](https://github.com/frappe/frappe/tree/develop)
 [![Documentation](https://img.shields.io/badge/docs-docs.avunu.net-blue)](https://docs.avunu.net/erpnext-cis-plus/)
 
 <picture>
@@ -50,13 +49,13 @@ Full documentation: [docs.avunu.net/erpnext-cis-plus/docs/](https://docs.avunu.n
 
 ## Compatibility
 
-| Frappe | Branch       |
-| ------ | ------------ |
-| v16    | `version-16` |
+| Frappe | Branch    |
+| ------ | --------- |
+| v17    | `develop` |
 
-| Requires                                     | Version            |
-| -------------------------------------------- | ------------------ |
-| [erpnext](https://github.com/frappe/erpnext) | `>=16.0.0,<17.0.0` |
+| Requires                                     | Version                |
+| -------------------------------------------- | ---------------------- |
+| [erpnext](https://github.com/frappe/erpnext) | `>=17.0.0-dev,<18.0.0` |
 
 <!-- frappe-nix:end compatibility -->
 
@@ -65,7 +64,7 @@ Full documentation: [docs.avunu.net/erpnext-cis-plus/docs/](https://docs.avunu.n
 ## Installation
 
 ```bash
-bench get-app https://github.com/Avunu/erpnext_cis_plus --branch version-16
+bench get-app https://github.com/Avunu/erpnext_cis_plus --branch develop
 bench --site <site> install-app erpnext_cis_plus
 ```
 
