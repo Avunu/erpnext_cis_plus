@@ -11,7 +11,7 @@
       flake = false;
     };
     standards-profile = {
-      url = "github:Avunu/frappe-standards-profile/main";
+      url = "github:Avunu/frappe-standards-profile/release";
       flake = false;
     };
     erpnext = {

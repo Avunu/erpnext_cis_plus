@@ -23,9 +23,15 @@ erpnext = ">=16.0.0,<17.0.0"
 
 [tool.frappe-nix]
 schema = 1
-profile = "github:Avunu/frappe-standards-profile/main"
+profile = "github:Avunu/frappe-standards-profile/release"
 frappe-major = 16
+integration-branch = "version-16-hotfix"
 siblings = ["erpnext"]
+
+# Merged pull requests are carried to develop, the Frappe 17 line.
+[tool.frappe-nix.ports]
+enable = true
+to = ["develop"]
 
 [tool.frappe-nix.metadata]
 package-manager = "" # app-owned: pnpm is pinned in devEngines.packageManager

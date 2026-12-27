@@ -3,7 +3,7 @@ title: Develop CIS Plus for ERPNext
 description: Set up the dev shell, run the tests and checks, rebuild the demo and screenshots, and see what CI and the release flow do.
 nav_title: Development
 order: 9
-updated: 2026-10-26
+updated: 2026-12-26
 ---
 
 This page is for people changing the app. [How it works](architecture.md) explains how the code fits together. The managed files, shared checks and release flow are described once for every Avunu app in the [app standards documentation](https://docs.avunu.net/frappe-nix/docs/app-standards/); this page covers what is specific to this repository.
@@ -79,7 +79,7 @@ In the dev shell, `frappe-test --reuse-site` runs the same tests with coverage o
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` is managed by frappe-nix and runs on every pull request, every push to `develop` and once a day. Each gate is a check named `ci / <gate>`:
+`.github/workflows/ci.yml` is managed by frappe-nix and runs on every pull request, every push to `develop` or `version-16-hotfix` and once a day. Each gate is a check named `ci / <gate>`:
 
 - `ci / lint`: the pre-commit hooks, run with prek.
 - `ci / typecheck`: the type checks, `pnpm typecheck` among them.
@@ -96,4 +96,8 @@ The writing rules are in [Writing documentation](https://github.com/Avunu/site-d
 
 ## Releases
 
-`release.yml` runs release-please on every push to `develop`. Conventional commit subjects decide the next version and the release notes. release-please opens a release pull request that bumps `package.json` and `erpnext_cis_plus/__init__.py` and writes `CHANGELOG.md`. Merging it tags the release, publishes the notes on the [releases page](https://github.com/Avunu/erpnext_cis_plus/releases) and moves the `version-16` branch forward, which is the branch the install instructions use.
+`develop` follows Frappe's `develop` (17) and makes no releases. `version-16-hotfix` is the Frappe 16 line, and a merged pull request on either branch is [carried to the other](https://docs.avunu.net/frappe-nix/docs/app-standards/ports/).
+
+Send a change to `develop`, unless it only applies to Frappe 16. Fixes, features and documentation are carried over once they merge; dependency and CI changes are not. A breaking change stays on `develop`. Add the `no-port` label before merging to keep a change on one branch.
+
+`release.yml` runs release-please on every push to `version-16-hotfix`. Conventional commit subjects decide the next version and the release notes. release-please opens a release pull request that bumps `package.json` and `erpnext_cis_plus/__init__.py` and writes `CHANGELOG.md`. Merging it tags the release, publishes the notes on the [releases page](https://github.com/Avunu/erpnext_cis_plus/releases) and moves the `version-16` branch forward, which is the branch the install instructions use.

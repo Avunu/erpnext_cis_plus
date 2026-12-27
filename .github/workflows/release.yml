@@ -4,7 +4,7 @@
 name: release
 on:
   push:
-    branches: [develop]
+    branches: [version-16-hotfix]
   schedule:
     # Auto-merged commits raise no push.
     - cron: "30 5 * * *"
@@ -23,7 +23,7 @@ jobs:
     uses: Avunu/frappe-nix/.github/workflows/app-release.yml@d355e5b06eac6589787d2b9d571e602dbc440edb # v3.4.0
     with:
       app: erpnext_cis_plus
-      integration-branch: develop
+      integration-branch: version-16-hotfix
       runs-on: '["self-hosted","nixos"]'
       release-branch: "version-16"
       publish: ${{ vars.MARKETPLACE_PUBLISH == 'true' }}

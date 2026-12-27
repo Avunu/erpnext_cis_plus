@@ -6,7 +6,7 @@ on:
   pull_request:
   # Bring the bot PRs that are behind up to date.
   push:
-    branches: [develop]
+    branches: [version-16-hotfix]
   schedule:
     # Re-dispatch CI for bot PRs and bring them up to date.
     - cron: "0 9 * * *"
@@ -24,7 +24,7 @@ jobs:
     uses: Avunu/frappe-nix/.github/workflows/app-deps.yml@d355e5b06eac6589787d2b9d571e602dbc440edb # v3.4.0
     with:
       app: erpnext_cis_plus
-      integration-branch: develop
+      integration-branch: version-16-hotfix
       runs-on: '["self-hosted","nixos"]'
       nix-cache: ${{ vars.FRAPPE_NIX_CACHE || '' }}
       nix-cache-key: ${{ vars.FRAPPE_NIX_CACHE_KEY || '' }}
