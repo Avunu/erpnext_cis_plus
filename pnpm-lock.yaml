@@ -189,8 +189,8 @@ importers:
         specifier: ^26.6.12
         version: 26.6.12
       frappe-types:
-        specifier: ^16.8.0
-        version: 16.8.0
+        specifier: ^16.9.0
+        version: 16.9.0
       oxfmt:
         specifier: ^0.84.0
         version: 0.84.0
@@ -582,8 +582,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  frappe-types@16.8.0:
-    resolution: {integrity: sha512-jmvbmCSehMTNirbRcWfmacSSVXd682tpWuBb04CMq+zmrVaRtXJXPxcs+MbCfP9KGmWlN2YYkgGo0diD0m+Kng==}
+  frappe-types@16.9.0:
+    resolution: {integrity: sha512-VEuyh3/RTcwtWrSPFPuy6qIebCGd0SvRjIG/nLVJCbS5x82YvmQBbS8PIkMiynKuTPAwkVOWMhefgbUiLSh//w==}
     engines: {node: '>=22'}
     hasBin: true
 
@@ -817,7 +817,7 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
-  frappe-types@16.8.0:
+  frappe-types@16.9.0:
     dependencies:
       '@types/jquery': 3.5.34
 
