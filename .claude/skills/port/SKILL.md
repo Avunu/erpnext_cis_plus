@@ -81,9 +81,8 @@ How to resolve:
 - Look at how the target already does the same thing, and at the framework's own changes
   between the two versions. If the community publishes a similar module for both
   versions, compare those.
-- `flake.lock`, `uv.lock`, `package-lock.json` and other locks: `git checkout --ours`
-  (the target's), then relock with the repository's own command only if the change needs
-  it.
+- `flake.lock`, `uv.lock`, `pnpm-lock.yaml` and other locks: `git checkout --ours` (the
+  target's), then relock with the repository's own command only if the change needs it.
 - Files with a "managed" header: take the target's, then run the sync command that
   header names.
 - A migration script stays in `migrations/next/`. It may run on a database that already
