@@ -18,7 +18,7 @@ jobs:
       actions: write
       issues: write
       id-token: write # app-nightly's push to a niks3 binary cache (S15); its integration job asks for it
-    uses: Avunu/frappe-nix/.github/workflows/app-nightly.yml@d355e5b06eac6589787d2b9d571e602dbc440edb # v3.4.0
+    uses: Avunu/frappe-nix/.github/workflows/app-nightly.yml@09e8062edfdc11fe9767e3c80d16585cb5a83415 # v4.0.0
     with:
       app: erpnext_cis_plus
       integration-branch: version-16-hotfix
@@ -27,11 +27,9 @@ jobs:
       nix-cache-key: ${{ vars.FRAPPE_NIX_CACHE_KEY || '' }}
       run-integration: true
       run-shots: true
-      run-links: true
       run-duplication: true
       auto-merge: true
       merge-method: squash
-      publish: ${{ vars.MARKETPLACE_PUBLISH == 'true' }}
     secrets:
       NIX_CACHE_TOKEN: ${{ secrets.FRAPPE_NIX_CACHE_TOKEN }}
       NIX_CACHE_READ_TOKEN: ${{ secrets.FRAPPE_NIX_CACHE_READ_TOKEN }}
@@ -39,4 +37,3 @@ jobs:
       FETCH_TOKEN: ${{ secrets.FRAPPE_NIX_FETCH_TOKEN }}
       APP_ID: ${{ vars.AVUNU_CI_APP_ID || secrets.AVUNU_CI_APP_ID }}
       APP_PRIVATE_KEY: ${{ secrets.AVUNU_CI_PRIVATE_KEY }}
-      REGISTRY_TOKEN: ${{ secrets.REGISTRY_TOKEN }}
