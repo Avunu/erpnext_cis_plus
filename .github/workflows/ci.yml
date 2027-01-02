@@ -21,7 +21,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: Avunu/frappe-nix/.github/workflows/app-lint.yml@d355e5b06eac6589787d2b9d571e602dbc440edb # v3.4.0
+    uses: Avunu/frappe-nix/.github/workflows/app-lint.yml@09e8062edfdc11fe9767e3c80d16585cb5a83415 # v4.0.0
     with:
       app: erpnext_cis_plus
       integration-branch: version-16-hotfix
@@ -33,7 +33,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: Avunu/frappe-nix/.github/workflows/app-typecheck.yml@d355e5b06eac6589787d2b9d571e602dbc440edb # v3.4.0
+    uses: Avunu/frappe-nix/.github/workflows/app-typecheck.yml@09e8062edfdc11fe9767e3c80d16585cb5a83415 # v4.0.0
     with:
       app: erpnext_cis_plus
       integration-branch: version-16-hotfix
@@ -46,7 +46,7 @@ jobs:
       contents: read
       pull-requests: write
       id-token: write # app-test's push to a niks3 binary cache (S15); its test job asks for it
-    uses: Avunu/frappe-nix/.github/workflows/app-test.yml@d355e5b06eac6589787d2b9d571e602dbc440edb # v3.4.0
+    uses: Avunu/frappe-nix/.github/workflows/app-test.yml@09e8062edfdc11fe9767e3c80d16585cb5a83415 # v4.0.0
     with:
       app: erpnext_cis_plus
       integration-branch: version-16-hotfix
@@ -58,16 +58,4 @@ jobs:
       NIX_CACHE_TOKEN: ${{ secrets.FRAPPE_NIX_CACHE_TOKEN }}
       NIX_CACHE_READ_TOKEN: ${{ secrets.FRAPPE_NIX_CACHE_READ_TOKEN }}
       NIX_CACHE_URL: ${{ secrets.FRAPPE_NIX_CACHE_URL }}
-      FETCH_TOKEN: ${{ secrets.FRAPPE_NIX_FETCH_TOKEN }}
-  marketplace:
-    name: ci
-    permissions:
-      contents: read
-      pull-requests: read
-    uses: Avunu/frappe-nix/.github/workflows/app-marketplace.yml@d355e5b06eac6589787d2b9d571e602dbc440edb # v3.4.0
-    with:
-      app: erpnext_cis_plus
-      integration-branch: version-16-hotfix
-      runs-on: '["self-hosted","nixos"]'
-    secrets:
       FETCH_TOKEN: ${{ secrets.FRAPPE_NIX_FETCH_TOKEN }}
