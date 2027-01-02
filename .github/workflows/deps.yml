@@ -21,7 +21,7 @@ jobs:
       pull-requests: write
       actions: write
       checks: read
-    uses: Avunu/frappe-nix/.github/workflows/app-deps.yml@d355e5b06eac6589787d2b9d571e602dbc440edb # v3.4.0
+    uses: Avunu/frappe-nix/.github/workflows/app-deps.yml@09e8062edfdc11fe9767e3c80d16585cb5a83415 # v4.0.0
     with:
       app: erpnext_cis_plus
       integration-branch: version-16-hotfix
