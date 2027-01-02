@@ -21,6 +21,6 @@ jobs:
   docs:
     permissions:
       contents: read # checkout
-    uses: Avunu/site-docs/.github/workflows/check-docs.yml@fd0f83b9bff27149371008e215e526ed1c261731 # v0.4.0
+    uses: Avunu/site-docs/.github/workflows/check-docs.yml@1ab2e6dc2c0f7efc617a9943ffccb7351747cba6 # v0.7.0
     with:
       path: erpnext-cis-plus
